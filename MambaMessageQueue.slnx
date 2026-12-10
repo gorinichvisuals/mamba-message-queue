@@ -11,6 +11,10 @@
   <Folder Name="/sln/Client/">
     <Project Path="sln/MambaMQ.Client.NET/MambaMQ.Client.NET.csproj" />
   </Folder>
+  <Folder Name="/sln/Examples/">
+    <Project Path="sln/MambaMQ.Producer.Example/MambaMQ.Producer.Example.csproj" />
+    <Project Path="sln/MambaMQ.Subscriber.Example/MambaMQ.Subscriber.Example.csproj" />
+  </Folder>
   <Folder Name="/sln/Protocol/">
     <Project Path="sln/MambaMQ.Protocol/MambaMQ.Protocol.csproj" />
   </Folder>

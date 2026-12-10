@@ -46,7 +46,7 @@ You can also open `MambaMessageQueue.slnx` in Visual Studio or Rider, set `Mamba
 Install the client package in your .NET project:
 
 ```bash
-dotnet add package MambaMQ.Client.NET --version 0.2.1
+dotnet add package MambaMQ.Client.NET --version 0.2.2
 ```
 Or you can download this repository and use this command:
 ```bash
@@ -73,7 +73,7 @@ services.AddMamba(options =>
 
 Inject `IMamba` into your application services to use the broker.
 ```bash
-dotnet add package MambaMQ.Client.NET --version 0.2.1
+dotnet add package MambaMQ.Client.NET --version 0.2.2
 ```
 
 Publisher example:
@@ -129,7 +129,7 @@ public class ConsumerExample(IMamba mamba)
 }
 ```
 
-Messages delivered by a subscription remain **in flight** until the consumer explicitly calls `DeleteMessageAsync` (or `DeleteMessagesAsync` for a batch). Delete them only after processing succeeds. A message left undeleted stays in flight until the subscriber connection closes; the server then makes it available for redelivery. A processing failure alone does not requeue it. The current client API uses deletion as its explicit acknowledgement mechanism and does not provide auto-ack. Canceling or ending local enumeration does not unsubscribe the server side; close the client connection to stop delivery.
+Messages delivered by a subscription remain **in flight** until the consumer calls `DeleteMessageAsync` (or `DeleteMessagesAsync` for a batch), or enables `autoAcknowledge` on the subscription. In automatic mode, the client deletes the current message or batch after the consumer iteration completes normally. Without automatic deletion, delete messages only after processing succeeds. Messages left undeleted stay in flight until the subscriber connection closes; the server then makes them available for redelivery. A processing failure alone does not requeue a message. Canceling or ending local enumeration does not unsubscribe the server side; close the client connection to stop delivery.
 
 ### MambaMQ Features:
 
@@ -160,7 +160,7 @@ Exchanges
 MambaMQ Server is available as a public Docker image on Docker Hub.
 
 - **Docker Hub:** [gorinichvisuals/mambamq-server](https://hub.docker.com/r/gorinichvisuals/mambamq-server)
-- **Current release:** `0.2.0`, available as both `gorinichvisuals/mambamq-server:0.2.0` and `gorinichvisuals/mambamq-server:latest`.
+- **Current release:** `0.2.2`, available as both `gorinichvisuals/mambamq-server:0.2.2` and `gorinichvisuals/mambamq-server:latest`.
 
 The image is public, so anyone can pull and run it with their own configuration; Docker Hub credentials are not required to download it. Publishing images to `gorinichvisuals/mambamq-server` is restricted to the repository owner and users who have been granted write access. Running the image with your own settings does not publish or change the shared image.
 
@@ -261,7 +261,7 @@ You can also run MambaMQ Server directly without Docker Compose.
 Pull the image:
 
 ```bash
-docker pull gorinichvisuals/mambamq-server:0.2.0
+docker pull gorinichvisuals/mambamq-server:0.2.2
 ```
 
 Run the container:
@@ -273,7 +273,7 @@ docker run -d \
   -p 8024:8024 \
   --env-file .env \
   -v mambamq-data:/app/data \
-  gorinichvisuals/mambamq-server:0.2.0
+  gorinichvisuals/mambamq-server:0.2.2
 ```
 
 The `-p` option uses the `host-port:container-port` format. The container port must match `MambaServerOptions__Port`.

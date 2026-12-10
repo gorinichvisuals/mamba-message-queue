@@ -87,4 +87,5 @@ internal static class MessageCommandEncoder
 
         return buffer;
     }
+
 }

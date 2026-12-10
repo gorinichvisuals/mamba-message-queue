@@ -1,6 +1,6 @@
 services:
   mambamq-server:
-    image: gorinichvisuals/mambamq-server:0.2.0
+    image: gorinichvisuals/mambamq-server:0.2.2
     container_name: mambamq-server
     restart: unless-stopped
     ports:

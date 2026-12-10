@@ -73,7 +73,13 @@ internal sealed partial class MambaClient
         await SendCommandAsync(command, cancellationToken);
     }
 
-    public async IAsyncEnumerable<MambaMessage> SubscribeQueueAsync(string queueName, [EnumeratorCancellation] CancellationToken cancellationToken = default)
+    public IAsyncEnumerable<MambaMessage> SubscribeQueueAsync(string queueName, CancellationToken cancellationToken = default)
+        => SubscribeQueueAsync(queueName, autoAcknowledge: false, cancellationToken: cancellationToken);
+
+    public async IAsyncEnumerable<MambaMessage> SubscribeQueueAsync(
+        string queueName,
+        bool autoAcknowledge,
+        [EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
         ValidateQueueName(queueName);
         await EnsureConnectedAsync(cancellationToken);
@@ -92,11 +98,23 @@ internal sealed partial class MambaClient
             MambaMessage message = MessageDecoder.Decode(frame.Payload.Span);
 
             yield return message;
+
+            if (autoAcknowledge)
+                await DeleteMessageAsync(queueName, message.MessageId, cancellationToken);
         }
     }
 
+    public IAsyncEnumerable<IReadOnlyList<MambaMessage>> SubscribeQueueWithBatchAsync(
+        string queueName,
+        BatchSubscribeOptions options,
+        CancellationToken cancellationToken = default)
+        => SubscribeQueueWithBatchAsync(queueName, options, autoAcknowledge: false, cancellationToken: cancellationToken);
+
     public async IAsyncEnumerable<IReadOnlyList<MambaMessage>> SubscribeQueueWithBatchAsync(
-        string queueName, BatchSubscribeOptions options, [EnumeratorCancellation] CancellationToken cancellationToken = default)
+        string queueName,
+        BatchSubscribeOptions options,
+        bool autoAcknowledge,
+        [EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
         ValidateQueueName(queueName);
         ValidateBatchSubscribeOptions(options);
@@ -123,6 +141,9 @@ internal sealed partial class MambaClient
             IReadOnlyList<MambaMessage> messages = MessageBatchDecoder.Decode(frame.Payload.Span);
 
             yield return messages;
+
+            if (autoAcknowledge)
+                await DeleteMessagesAsync(queueName, messages.Select(static message => message.MessageId).ToArray(), cancellationToken);
         }
     }
 
@@ -169,4 +190,5 @@ internal sealed partial class MambaClient
 
         await SendCommandAsync(command, cancellationToken);
     }
+
 }
