@@ -77,6 +77,9 @@ dotnet add package MambaMQ.Client.NET --version 0.2.2
 ```
 
 Publisher example:
+
+For a complete runnable example, see the [`MambaMQ.Producer.Example`](sln/MambaMQ.Producer.Example/Program.cs) project.
+
 ```csharp
 using MambaMQ.Client.NET;
 using MambaMQ.Client.NET.Options;
@@ -112,6 +115,9 @@ internal class TestMessage
 Message type by defauilt is generic type and you can use your own message structure.
 
 Consumer example:
+
+For a complete runnable example, see the [`MambaMQ.Subscriber.Example`](sln/MambaMQ.Subscriber.Example/Program.cs) project.
+
 ```csharp
 using MambaMQ.Client.NET;
 using MambaMQ.Protocol.Messages;
