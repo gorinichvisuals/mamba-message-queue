@@ -102,6 +102,7 @@
                                    Grid.Column="1"
                                    Text="{Binding Queue.IsDurable,
                                                   Converter={StaticResource BooleanToIconConverter}}"
+                                   Tag="{Binding Queue.IsDurable}"
                                    Foreground="{Binding Queue.IsDurable,
                                                         Converter={StaticResource BooleanToColorConverter}}" />
 
@@ -121,6 +122,7 @@
                                    Grid.Column="1"
                                    Text="{Binding Queue.MessageRetentionEnabled,
                                                   Converter={StaticResource BooleanToIconConverter}}"
+                                   Tag="{Binding Queue.MessageRetentionEnabled}"
                                    Foreground="{Binding Queue.MessageRetentionEnabled,
                                                         Converter={StaticResource BooleanToColorConverter}}" />
 

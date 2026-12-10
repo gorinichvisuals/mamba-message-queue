@@ -33,6 +33,7 @@ global using CommunityToolkit.Mvvm.ComponentModel;
 global using MambaMQ.Studio.Views;
 global using MambaMQ.Studio.Models;
 global using MambaMQ.Studio.Controls;
+global using MambaMQ.Studio.Behaviors;
 global using MambaMQ.Studio.ViewModels;
 
 global using MambaMQ.Studio.Persistence.Models;

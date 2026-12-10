@@ -31,6 +31,16 @@ Queue statistics, including available and in-flight message counts and publish a
 
 **Studio has not been publicly released yet.** Once downloads are available, this section will link to the project's GitHub Releases page with versioned installers and portable builds where supported. Until then, there is no public Studio download to install.
 
+#### Run Studio from source
+
+To run Studio locally, install the **.NET 10 SDK** and clone or download this repository. From the repository root, run:
+
+```bash
+dotnet run --project sln/MambaMQ.Studio/MambaMQ.Studio.csproj
+```
+
+You can also open `MambaMessageQueue.slnx` in Visual Studio or Rider, set `MambaMQ.Studio` as the startup project, and run it. Before connecting, start a MambaMQ Server that Studio can reach and use its host, port, username, and password in the connection screen.
+
 ## Use MambaMQ.Client.NET
 
 Install the client package in your .NET project:

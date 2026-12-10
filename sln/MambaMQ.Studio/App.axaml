@@ -2,12 +2,14 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="MambaMQ.Studio.App"
              xmlns:local="using:MambaMQ.Studio"
+             xmlns:behaviors="using:MambaMQ.Studio.Behaviors"
              xmlns:converters="using:MambaMQ.Studio.Converters"
              RequestedThemeVariant="Default">
 
     <Application.Resources>
-        <SolidColorBrush x:Key="StudioBackgroundBrush" Color="#000612" />
-        <SolidColorBrush x:Key="StudioPanelBackgroundBrush" Color="#151922" />
+        <SolidColorBrush x:Key="StudioBackgroundBrush" Color="#05070B" />
+        <SolidColorBrush x:Key="StudioPanelBackgroundBrush" Color="#0B0F15" />
+        <SolidColorBrush x:Key="StudioCardBackgroundBrush" Color="#111720" />
         <converters:BooleanToIconConverter x:Key="BooleanToIconConverter" />
         <converters:BooleanToColorConverter x:Key="BooleanToColorConverter" />
     </Application.Resources>
@@ -18,6 +20,15 @@
 
     <Application.Styles>
         <FluentTheme />
+        <Style Selector="TextBlock">
+            <Setter Property="behaviors:CopyContextMenuBehavior.IsEnabled" Value="True" />
+        </Style>
+        <Style Selector="Button">
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button:disabled">
+            <Setter Property="Cursor" Value="Arrow" />
+        </Style>
         <Style Selector="FlyoutPresenter.settings-menu">
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="BorderThickness" Value="0" />

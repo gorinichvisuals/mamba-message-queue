@@ -138,6 +138,7 @@
                         <TextBlock Grid.Row="2"
                                    Grid.Column="1"
                                    Text="{Binding Exchange.IsDurable, Converter={StaticResource BooleanToIconConverter}}"
+                                   Tag="{Binding Exchange.IsDurable}"
                                    Foreground="{Binding Exchange.IsDurable, Converter={StaticResource BooleanToColorConverter}}" />
 
                         <TextBlock Grid.Row="3"

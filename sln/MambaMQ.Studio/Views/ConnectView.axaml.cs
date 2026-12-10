@@ -2,6 +2,8 @@ namespace MambaMQ.Studio.Views;
 
 public partial class ConnectView : UserControl
 {
+    private string? _profileCopyValue;
+
     public ConnectView()
     {
         InitializeComponent();
@@ -15,13 +17,30 @@ public partial class ConnectView : UserControl
         if (!e.GetCurrentPoint(this).Properties.IsRightButtonPressed || e.Source is not Control source)
             return;
 
+        _profileCopyValue = source is TextBlock textBlock ? textBlock.Text : null;
+
         Control? element = source;
 
         while (element is not null && element is not ListBoxItem)
             element = element.GetVisualParent() as Control;
 
         if (element?.DataContext is ConnectionProfile profile)
+        {
+            Control? clickedElement = source;
+            while (clickedElement is not null && clickedElement is not TextBlock)
+                clickedElement = clickedElement.GetVisualParent() as Control;
+
+            _profileCopyValue = clickedElement is TextBlock profileText ? profileText.Text : profile.Name;
             this.FindControl<ListBox>("ProfilesList")!.SelectedItem = profile;
+        }
+    }
+
+    private async void OnCopyProfileValueClick(object? sender, RoutedEventArgs e)
+    {
+        if (_profileCopyValue is null || TopLevel.GetTopLevel(this)?.Clipboard is not { } clipboard)
+            return;
+
+        await clipboard.SetTextAsync(_profileCopyValue);
     }
 
     private void OnDeleteProfileClick(object? sender, RoutedEventArgs e)
