@@ -47,9 +47,9 @@ The interface provides these operations:
 
 Each method is documented in the IDE through XML documentation included with the package.
 
-### Consume and acknowledge messages
+### Consume messages
 
-`SubscribeQueueAsync` delivers a message but does not acknowledge or remove it. Call `DeleteMessageAsync` after processing succeeds:
+By default, a subscription leaves each message in flight. Call `DeleteMessageAsync` after processing succeeds to remove it:
 
 ```csharp
 await foreach (MambaMessage message in mamba.SubscribeQueueAsync("orders", cancellationToken))
@@ -59,7 +59,19 @@ await foreach (MambaMessage message in mamba.SubscribeQueueAsync("orders", cance
 }
 ```
 
-Messages not deleted remain in flight until the subscriber connection closes. The server then makes them available for redelivery; a processing failure alone does not requeue a message. For a batch, process the messages and then use `DeleteMessagesAsync` with their IDs, or delete them individually. Auto-ack is not currently provided. Canceling or ending local enumeration stops the local reader but does not unsubscribe the server side; close the client connection to stop delivery.
+You can enable automatic deletion after each consumer iteration completes normally:
+
+```csharp
+await foreach (MambaMessage message in mamba.SubscribeQueueAsync(
+    "orders",
+    autoAcknowledge: true,
+    cancellationToken: cancellationToken))
+{
+    await ProcessAsync(message, cancellationToken);
+}
+```
+
+For batch subscriptions, call `DeleteMessagesAsync` after processing succeeds, or enable `autoAcknowledge` to delete the whole batch after its consumer iteration completes normally. Do not manually call the delete methods when automatic deletion is enabled. Messages left undeleted remain in flight until the subscriber connection closes; the server then makes them available for redelivery. Canceling or ending local enumeration stops the local reader but does not unsubscribe the server side; close the client connection to stop delivery.
 
 Create and update operations use separate option types. Update types expose only settings that can be changed:
 

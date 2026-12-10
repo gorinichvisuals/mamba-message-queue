@@ -152,7 +152,7 @@ internal sealed partial class QueueManager
             return CommandResponse.Fail(ErrorCode.PersistenceError, "Failed to delete messages.");
         }
     }
-    
+
     public Task<CommandResponse<GetMessagesResponse>> GetMessagesAsync(
         string queueName,
         int skip,

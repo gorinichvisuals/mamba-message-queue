@@ -39,7 +39,7 @@ internal sealed partial class ServerStorageService
             state.Gate.Release();
         }
     }
-    
+
     public async Task CleanupMessages(CancellationToken cancellationToken = default)
     {
         IReadOnlyCollection<string> directories = await fileStorage.GetDirectories(QueuesDirectory, cancellationToken);

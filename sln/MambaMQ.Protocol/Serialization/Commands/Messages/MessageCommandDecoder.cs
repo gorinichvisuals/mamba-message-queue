@@ -100,4 +100,5 @@ internal static class MessageCommandDecoder
 
         return new QueueMessagesDeleteCommand(queueName, messageIds);
     }
+
 }

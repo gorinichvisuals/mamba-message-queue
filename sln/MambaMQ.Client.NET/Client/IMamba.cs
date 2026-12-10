@@ -85,12 +85,29 @@ public interface IMamba
     /// <returns>An asynchronous stream of delivered messages.</returns>
     IAsyncEnumerable<MambaMessage> SubscribeQueueAsync(string queueName, CancellationToken cancellationToken = default);
 
+    /// <summary>Subscribes to a queue and optionally deletes each message after its consumer iteration completes.</summary>
+    /// <param name="queueName">The queue name.</param>
+    /// <param name="autoAcknowledge">Whether to delete a message after its consumer iteration completes successfully.</param>
+    /// <param name="cancellationToken">A token that stops the subscription.</param>
+    /// <returns>An asynchronous stream of delivered messages.</returns>
+    /// <remarks>When enabled, do not also call <see cref="DeleteMessageAsync"/> for the yielded message.</remarks>
+    IAsyncEnumerable<MambaMessage> SubscribeQueueAsync(string queueName, bool autoAcknowledge, CancellationToken cancellationToken = default);
+
     /// <summary>Subscribes to a queue and yields batches of messages asynchronously.</summary>
     /// <param name="queueName">The queue name.</param>
     /// <param name="options">The batch size, wait time, and consumer weight settings.</param>
     /// <param name="cancellationToken">A token that stops the subscription.</param>
     /// <returns>An asynchronous stream of message batches.</returns>
     IAsyncEnumerable<IReadOnlyList<MambaMessage>> SubscribeQueueWithBatchAsync(string queueName, BatchSubscribeOptions options, CancellationToken cancellationToken = default);
+
+    /// <summary>Subscribes to a queue and optionally deletes each batch after its consumer iteration completes.</summary>
+    /// <param name="queueName">The queue name.</param>
+    /// <param name="options">The batch size, wait time, and consumer weight settings.</param>
+    /// <param name="autoAcknowledge">Whether to delete a batch after its consumer iteration completes successfully.</param>
+    /// <param name="cancellationToken">A token that stops the subscription.</param>
+    /// <returns>An asynchronous stream of message batches.</returns>
+    /// <remarks>When enabled, do not also call <see cref="DeleteMessagesAsync"/> for the yielded batch.</remarks>
+    IAsyncEnumerable<IReadOnlyList<MambaMessage>> SubscribeQueueWithBatchAsync(string queueName, BatchSubscribeOptions options, bool autoAcknowledge, CancellationToken cancellationToken = default);
 
     /// <summary>Deletes one message from a queue.</summary>
     /// <param name="queueName">The queue name.</param>
@@ -111,4 +128,5 @@ public interface IMamba
     /// <param name="messageIds">The non-empty collection of message IDs to delete.</param>
     /// <param name="cancellationToken">A token that can cancel the request.</param>
     Task DeleteMessagesAsync(string queueName, ICollection<Guid> messageIds, CancellationToken cancellationToken = default);
+
 }
