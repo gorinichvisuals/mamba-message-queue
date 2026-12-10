@@ -35,7 +35,7 @@
         </Style>
 
         <Style Selector="Button.secondary">
-            <Setter Property="Background" Value="#1B202B" />
+            <Setter Property="Background" Value="{DynamicResource StudioCardBackgroundBrush}" />
             <Setter Property="BorderBrush" Value="#30FFFFFF" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="CornerRadius" Value="6" />

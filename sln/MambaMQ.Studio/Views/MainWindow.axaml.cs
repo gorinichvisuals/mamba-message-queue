@@ -12,6 +12,21 @@ public partial class MainWindow : Window
     private void OnWindowDragPointerPressed(object? sender, PointerPressedEventArgs e)
         => WindowDragHelper.TryBeginMoveDrag(this, e);
 
+    private void OnKeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Escape ||
+            DataContext is not MainViewModel
+            {
+                IsConnectOverlayOpen: true,
+                HasActiveDashboard: true,
+                ConnectViewModel: { IsOverlay: true, IsConnecting: false } connectViewModel
+            })
+            return;
+
+        connectViewModel.CancelCommand.Execute(null);
+        e.Handled = true;
+    }
+
     private void OnConnectToClick(object? sender, RoutedEventArgs e)
     {
         SettingsButton.Flyout?.Hide();

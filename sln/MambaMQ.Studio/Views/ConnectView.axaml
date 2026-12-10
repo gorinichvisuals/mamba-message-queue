@@ -18,7 +18,7 @@
                 Padding="28"
                 HorizontalAlignment="Center"
                 VerticalAlignment="Center"
-                Background="#E0000612"
+                Background="#E005070B"
                 BorderBrush="#40FFFFFF"
                 BorderThickness="1"
                 CornerRadius="18">
@@ -31,7 +31,7 @@
                                FontWeight="SemiBold" />
 
                     <Border Height="360"
-                            Background="#30000612"
+                            Background="#3005070B"
                             BorderBrush="#30FFFFFF"
                             BorderThickness="1"
                             CornerRadius="8">
@@ -56,6 +56,7 @@
                             </ListBox.ItemTemplate>
                             <ListBox.ContextMenu>
                                 <ContextMenu>
+                                    <MenuItem Header="Copy" Click="OnCopyProfileValueClick" />
                                     <MenuItem Header="Update profile" Click="OnUpdateProfileClick" />
                                     <MenuItem Header="Delete profile" Click="OnDeleteProfileClick" />
                                 </ContextMenu>

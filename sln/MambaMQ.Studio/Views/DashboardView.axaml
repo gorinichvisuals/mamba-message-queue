@@ -8,6 +8,15 @@
 
     <Grid>
 
+        <Grid.Styles>
+            <Style Selector="Button.nav-button:pointerover">
+                <Setter Property="Background" Value="#1AFFFFFF" />
+            </Style>
+            <Style Selector="Button.nav-button:pressed">
+                <Setter Property="Background" Value="#30FFFFFF" />
+            </Style>
+        </Grid.Styles>
+
         <Grid x:Name="DashboardContent">
 
             <Border Background="{DynamicResource StudioBackgroundBrush}" />
@@ -20,6 +29,7 @@
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center">
                 <Button Content="Exchanges"
+                        Classes="nav-button"
                         Command="{Binding ShowExchangesCommand}"
                         Padding="24,11"
                         FontSize="17"
@@ -27,6 +37,7 @@
                         Background="Transparent"
                         BorderThickness="0" />
                 <Button Content="Queues"
+                        Classes="nav-button"
                         Command="{Binding ShowQueuesCommand}"
                         Padding="24,11"
                         FontSize="17"
@@ -81,7 +92,7 @@
 
         <Border
             IsVisible="{Binding IsNavigationOverlayVisible}"
-            Background="#990B1018"
+            Background="#9905070B"
             HorizontalAlignment="Stretch"
             VerticalAlignment="Stretch">
 

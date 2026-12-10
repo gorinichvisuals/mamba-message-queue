@@ -7,7 +7,8 @@
         Title="MambaMQ Studio"
         Icon="/Assets/logo.png"
         WindowDecorations="None"
-        WindowState="Maximized">
+        WindowState="Maximized"
+        KeyDown="OnKeyDown">
 
     <Border BorderBrush="#FF4B5668"
             BorderThickness="1"
@@ -74,7 +75,7 @@
                                         </Flyout.FlyoutPresenterClasses>
                                         <Border Width="240"
                                                 Padding="6"
-                                                Background="#151922"
+                                                Background="{DynamicResource StudioPanelBackgroundBrush}"
                                                 BorderBrush="#35404F"
                                                 BorderThickness="1"
                                                 CornerRadius="9">

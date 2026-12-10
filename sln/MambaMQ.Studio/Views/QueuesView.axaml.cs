@@ -87,7 +87,43 @@ public partial class QueuesView : UserControl
     private void QueueRow_PointerEntered(object? sender, PointerEventArgs e)
     {
         if (sender is Border border)
-            border.Background = new SolidColorBrush(Color.Parse("#383838"));
+            border.Background = new SolidColorBrush(Color.Parse("#1A2533"));
+    }
+
+    private void QueueRow_PointerPressed(object? sender, PointerPressedEventArgs e)
+    {
+        if (!e.GetCurrentPoint(this).Properties.IsRightButtonPressed ||
+            sender is not Border border ||
+            border.DataContext is not QueueModel queue ||
+            DataContext is not QueuesViewModel viewModel)
+            return;
+
+        string copyValue = GetQueueCellValue(border, e, queue);
+        CopyContextMenuBehavior.ShowEntityMenu(border, copyValue, () => viewModel.OpenQueueCommand.Execute(queue));
+        e.Handled = true;
+    }
+
+    private static string GetQueueCellValue(Border border, PointerPressedEventArgs e, QueueModel queue)
+    {
+        if (border.Child is not Grid grid)
+            return queue.Name;
+
+        double x = e.GetPosition(grid).X;
+        for (int index = 0; index < grid.ColumnDefinitions.Count; index++)
+        {
+            x -= grid.ColumnDefinitions[index].ActualWidth;
+            if (x < 0)
+                return index switch
+                {
+                    0 => queue.Name,
+                    1 => queue.CreatedAt.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture),
+                    2 => queue.AvailableMessageCount.ToString(CultureInfo.InvariantCulture),
+                    3 => queue.InFlightMessageCount.ToString(CultureInfo.InvariantCulture),
+                    _ => queue.Name
+                };
+        }
+
+        return queue.Name;
     }
 
     private void QueueRow_PointerExited(object? sender, PointerEventArgs e)

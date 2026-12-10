@@ -68,7 +68,9 @@
                             <Border BorderThickness="0,1,0,0"
                                     BorderBrush="{DynamicResource ThemeBorderLowBrush}"
                                     Background="Transparent"
+                                    Cursor="Hand"
                                     Padding="12,0"
+                                    PointerPressed="ExchangeRow_PointerPressed"
                                     PointerEntered="ExchangeRow_PointerEntered"
                                     PointerExited="ExchangeRow_PointerExited"
                                     DoubleTapped="ExchangeRow_DoubleTapped">

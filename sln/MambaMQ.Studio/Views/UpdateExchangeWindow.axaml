@@ -33,7 +33,7 @@
         </Style>
 
         <Style Selector="Border.permission-item">
-            <Setter Property="Background" Value="#1B202B" />
+            <Setter Property="Background" Value="{DynamicResource StudioCardBackgroundBrush}" />
             <Setter Property="BorderBrush" Value="#25FFFFFF" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="CornerRadius" Value="6" />

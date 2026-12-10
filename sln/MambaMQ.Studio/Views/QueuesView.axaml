@@ -72,6 +72,8 @@
                             <Border BorderThickness="0,1,0,0"
                                     BorderBrush="{DynamicResource ThemeBorderLowBrush}"
                                     Background="Transparent"
+                                    Cursor="Hand"
+                                    PointerPressed="QueueRow_PointerPressed"
                                     PointerEntered="QueueRow_PointerEntered"
                                     PointerExited="QueueRow_PointerExited"
                                     DoubleTapped="QueuesGrid_OnDoubleTapped">
